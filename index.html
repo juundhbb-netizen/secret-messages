@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secret Messages</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+background: repeating-linear-gradient(
+45deg,
+#0f0f0f,
+#0f0f0f 10px,
+#151515 10px,
+#151515 20px
+);
+color:white;
+}
+
+h1{
+font-size:40px;
+margin-bottom:30px;
+}
+
+input{
+padding:12px;
+font-size:18px;
+border:none;
+border-radius:5px;
+width:250px;
+}
+
+button{
+padding:12px 20px;
+margin-left:5px;
+font-size:18px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+#popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#222;
+padding:20px 40px;
+border-radius:10px;
+display:none;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Secret Messages</h1>
+
+<div>
+<input id="code" placeholder="Enter code">
+<button onclick="checkCode()">Search</button>
+</div>
+
+<div id="popup"></div>
+
+<script>
+
+function checkCode(){
+
+let code = document.getElementById("code").value.toUpperCase();
+let popup = document.getElementById("popup");
+
+let messages = {
+
+"DRAGON777":"🐉 If ur seeing this msg Welcome to group",
+"NEON999":"⚡ This code has no text!",
+"JHGAMING":"🎮 Hello I am JH_GamingYT.Your Best Friend"
+
+};
+
+if(messages[code]){
+popup.innerText = messages[code];
+popup.style.display = "block";
+}else{
+popup.innerText = "❌ Invalid Code";
+popup.style.display = "block";
+}
+
+setTimeout(()=>{
+popup.style.display="none";
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
